@@ -1,0 +1,34 @@
+.icon-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 34px;
+  height: 34px;
+  padding: 0;
+  border: none;
+  border-radius: var(--radius-md);
+  background: transparent;
+  color: var(--color-dark-teal);
+  cursor: pointer;
+  transition: all var(--duration-fast) var(--ease-out);
+  font-size: var(--fs-md);
+}
+
+.icon-btn:hover {
+  background: rgba(56, 100, 107, 0.1);
+  transform: scale(1.08);
+}
+
+.icon-btn:active {
+  transform: scale(0.95);
+}
+
+.icon-btn--danger:hover {
+  background: rgba(231, 76, 111, 0.1);
+  color: var(--color-danger);
+}
+
+.icon-btn--primary:hover {
+  background: rgba(59, 224, 195, 0.12);
+  color: var(--color-teal);
+}

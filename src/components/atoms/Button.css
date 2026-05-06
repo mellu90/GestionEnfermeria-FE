@@ -1,0 +1,92 @@
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: var(--sp-2);
+  padding: var(--sp-3) var(--sp-5);
+  font-size: var(--fs-sm);
+  font-weight: 600;
+  line-height: 1.4;
+  letter-spacing: 0.01em;
+  border: none;
+  border-radius: var(--radius-md);
+  cursor: pointer;
+  transition: all var(--duration-base) var(--ease-out);
+  position: relative;
+  overflow: hidden;
+  white-space: nowrap;
+  user-select: none;
+}
+
+.btn:active {
+  transform: scale(0.97);
+}
+
+.btn:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+  transform: none;
+}
+
+/* ── Primary ── */
+.btn--primary {
+  background: var(--gradient-primary);
+  color: var(--color-black);
+  box-shadow: var(--shadow-sm), 0 0 0 0 rgba(59,224,195,0);
+}
+.btn--primary:hover:not(:disabled) {
+  box-shadow: var(--shadow-md), 0 0 16px rgba(59,224,195,0.25);
+  transform: translateY(-1px);
+}
+
+/* ── Secondary ── */
+.btn--secondary {
+  background: transparent;
+  color: var(--color-dark-teal);
+  border: 1.5px solid rgba(56,100,107,0.25);
+}
+.btn--secondary:hover:not(:disabled) {
+  background: rgba(56,100,107,0.08);
+  border-color: var(--color-dark-teal);
+}
+
+/* ── Danger ── */
+.btn--danger {
+  background: var(--color-danger);
+  color: #fff;
+}
+.btn--danger:hover:not(:disabled) {
+  background: var(--color-danger-hover);
+  box-shadow: var(--shadow-md);
+  transform: translateY(-1px);
+}
+
+/* ── Ghost ── */
+.btn--ghost {
+  background: transparent;
+  color: var(--color-dark-teal);
+  padding: var(--sp-2) var(--sp-3);
+}
+.btn--ghost:hover:not(:disabled) {
+  background: rgba(56,100,107,0.08);
+}
+
+/* ── Sizes ── */
+.btn--sm {
+  padding: var(--sp-2) var(--sp-3);
+  font-size: var(--fs-xs);
+}
+.btn--lg {
+  padding: var(--sp-4) var(--sp-8);
+  font-size: var(--fs-md);
+}
+
+/* ── Loading Spinner ── */
+.btn__spinner {
+  width: 16px;
+  height: 16px;
+  border: 2px solid currentColor;
+  border-right-color: transparent;
+  border-radius: 50%;
+  animation: spin 0.6s linear infinite;
+}
