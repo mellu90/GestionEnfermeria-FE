@@ -11,11 +11,10 @@ import { useAgregarDetalleSeguimiento } from "../../hooks/useAgregarDetalleSegui
 import { useActualizarDetalleSeguimiento } from "../../hooks/useActualizarDetalleSeguimiento";
 import { useEliminarDetalleSeguimiento } from "../../hooks/useEliminarDetalleSeguimiento";
 import { useRecetaGet } from "../../hooks/useRecetaGet";
-import { useRecetaPost } from "../../hooks/useRecetaPost";
 
 import type { SeguimientoDTO } from "../../types/Seguimiento";
 import type { Detalle_SeguimientoDTO } from "../../types/Detalle_Seguimiento";
-import type { MedicinasPendientesDTO } from "../../types/MedicinasPendientes";
+
 import type { NotasAnterioresDTO } from "../../types/NotasAnteriores";
 import type { EnfermerasDisponiblesDTO } from "../../types/EnfermerasDisponibles";
 import type { PacientesEgresadosDTO } from "../../types/PacientesEgresados";
@@ -58,9 +57,6 @@ export function SeguimientoSection() {
 
     const consultas = useConsultas();
     const { recetas, loading: recetasLoading } = useRecetaGet();
-    const { postReceta } = useRecetaPost();
-
-    const [medicinas, setMedicinas] = useState<MedicinasPendientesDTO[]>([]);
     const [notas, setNotas] = useState<NotasAnterioresDTO[]>([]);
     const [enfermerasDisp, setEnfermerasDisp] = useState<EnfermerasDisponiblesDTO[]>([]);
     const [egresados, setEgresados] = useState<PacientesEgresadosDTO[]>([]);
@@ -68,13 +64,11 @@ export function SeguimientoSection() {
     useEffect(() => {
         let m = true;
         Promise.all([
-            consultas.getMedicinasPendientes(),
             consultas.getNotasAnteriores(),
             consultas.getEnfermerasDisponibles(),
             consultas.getPacientesEgresados()
-        ]).then(([mP, nA, eD, pE]) => {
+        ]).then(([nA, eD, pE]) => {
             if (m) {
-                setMedicinas(mP || []);
                 setNotas(nA || []);
                 setEnfermerasDisp(eD || []);
                 setEgresados(pE || []);
@@ -322,7 +316,6 @@ export function SeguimientoSection() {
                     <div className="card-grid">
                         {filteredProceso.map((s) => {
                             const misDetalles = detalles.filter(d => d.codigo_Seguimiento === s.codigo_Seguimiento);
-                            const misMedicinas = medicinas.filter(m => m.codigo === s.codigo_Seguimiento);
                             
                             return (
                             <Card key={s.codigo_Seguimiento}

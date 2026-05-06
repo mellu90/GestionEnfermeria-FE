@@ -5,9 +5,8 @@ import { Spinner } from "../atoms/Spinner";
 import "./Section.css";
 
 function etiquetaMedicamento(r: RecetaGetDTO): string {
-    const conc = r.valorConcentracion.trim() ? r.valorConcentracion : "—";
-    const um = r.unidadMedida.trim() ? r.unidadMedida : "—";
-    return `${r.nombreGenerico} · Conc.: ${conc} · ${um}`;
+    const medicamentos = r.detalles?.map(d => d.medicamentoNombre).join(", ") || "Sin medicamentos";
+    return `${r.pacienteNombre} · ${medicamentos}`;
 }
 
 /** Solo catálogo (GET): select con medicamentos/recetas; sin llamadas POST desde la vista. */

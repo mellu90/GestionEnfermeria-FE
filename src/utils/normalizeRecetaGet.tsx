@@ -1,4 +1,4 @@
-import type { RecetaGetDTO, DetalleRecetaDTO, PosologiaDTO } from "../types/RecetaGetDTO";
+import type { RecetaGetDTO, DetalleRecetaDTO } from "../types/RecetaGetDTO";
 
 function str(v: unknown): string {
     return v == null ? "" : String(v);

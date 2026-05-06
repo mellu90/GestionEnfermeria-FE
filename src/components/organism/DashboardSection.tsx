@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useConsultas } from "../../hooks/useConsultas";
 import { Spinner } from "../atoms/Spinner";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, CartesianGrid } from "recharts";
-import { Users, Activity, Pill, UserCheck, AlertTriangle, Clock } from "lucide-react";
+import { Users, Activity, UserCheck, AlertTriangle } from "lucide-react";
 import "./Section.css";
 
 export function DashboardSection() {
