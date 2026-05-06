@@ -85,8 +85,18 @@ export function DashboardSection() {
                 </div>
             </div>
 
-            {/* Alertas Críticas */}
-            {data.alertasCriticas.length > 0 && (
+            {/* Alertas Críticas — agrupadas por paciente */}
+            {data.alertasCriticas.length > 0 && (() => {
+                // Agrupar alertas por codigoPaciente
+                const grouped: Record<string, any[]> = {};
+                data.alertasCriticas.forEach((a: any) => {
+                    const key = a.codigoPaciente ?? "Desconocido";
+                    if (!grouped[key]) grouped[key] = [];
+                    grouped[key].push(a);
+                });
+                const pacientes = Object.entries(grouped);
+
+                return (
                 <div style={{ marginBottom: "2rem" }}>
                     <div style={{
                         background: "linear-gradient(135deg, #FFE5EA 0%, #FFF0F2 100%)",
@@ -103,21 +113,28 @@ export function DashboardSection() {
                         </div>
                         <div style={{ flex: 1 }}>
                             <h2 style={{ margin: "0 0 10px 0", color: "var(--color-danger)", fontSize: "1.2rem", fontWeight: "bold" }}>
-                                {data.alertasCriticas.length} Pacientes Urgentes
+                                {pacientes.length} {pacientes.length === 1 ? "Paciente Urgente" : "Pacientes Urgentes"}
                             </h2>
                             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fill, minmax(300px, 1fr))", gap: "10px" }}>
-                                {data.alertasCriticas.map((a: any, i: number) => (
-                                    <div key={i} style={{ background: "white", padding: "10px 15px", borderRadius: "8px", boxShadow: "0 2px 4px rgba(0,0,0,0.05)" }}>
-                                        <strong style={{ color: "var(--color-dark-teal)" }}>Paciente: {a.codigoPaciente}</strong>
-                                        <p style={{ margin: "5px 0", fontSize: "0.9rem", color: "#555" }}>{a.observacionCritica}</p>
-                                        <small style={{ color: "var(--color-danger)", fontWeight: "bold" }}>{a.fecha}</small>
+                                {pacientes.map(([codigo, alertas]) => (
+                                    <div key={codigo} style={{ background: "white", padding: "12px 15px", borderRadius: "8px", boxShadow: "0 2px 4px rgba(0,0,0,0.05)" }}>
+                                        <strong style={{ color: "var(--color-dark-teal)", display: "block", marginBottom: "8px" }}>Paciente: {codigo}</strong>
+                                        <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "8px" }}>
+                                            {alertas.map((a: any, j: number) => (
+                                                <li key={j} style={{ background: "#FFF5F7", padding: "8px 10px", borderRadius: "6px", borderLeft: "3px solid var(--color-danger)" }}>
+                                                    <p style={{ margin: "0 0 4px 0", fontSize: "0.88rem", color: "#555" }}>{a.observacionCritica}</p>
+                                                    <small style={{ color: "var(--color-danger)", fontWeight: "bold" }}>{a.fecha}</small>
+                                                </li>
+                                            ))}
+                                        </ul>
                                     </div>
                                 ))}
                             </div>
                         </div>
                     </div>
                 </div>
-            )}
+                );
+            })()}
 
             {/* KPIs Rápidos */}
             <div style={{ display: "grid", gridTemplateColumns: "repeat(auto-fit, minmax(220px, 1fr))", gap: "1.5rem", marginBottom: "2rem" }}>
