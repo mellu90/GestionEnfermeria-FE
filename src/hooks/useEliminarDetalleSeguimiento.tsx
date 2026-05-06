@@ -1,6 +1,8 @@
 import { useState } from "react";
 
-const BASE_URL = "https://gestionenfermeria-be-production.up.railway.app/api/Detalles_Seguimientos";
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
+const BASE_URL = `${API_BASE}/api/Detalles_Seguimientos`;
 
 export function useEliminarDetalleSeguimiento() {
     const [loading, setLoading] = useState(false);

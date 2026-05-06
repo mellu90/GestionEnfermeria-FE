@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
 export function useEliminarCampo() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -8,7 +10,7 @@ export function useEliminarCampo() {
         setLoading(true);
         setError(null);
         try {
-            const res = await fetch(`https://gestionenfermeria-be-production.up.railway.app/api/Campos/${codigo}`, { method: "DELETE" });
+            const res = await fetch(`${API_BASE}/api/Campos/${codigo}`, { method: "DELETE" });
             if (!res.ok) {
                 const text = await res.text();
                 throw new Error(text || `${res.status} - ${res.statusText}`);

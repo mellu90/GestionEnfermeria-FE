@@ -9,7 +9,9 @@ import type { MedicinasPendientesDTO } from "../types/MedicinasPendientes";
 import type { PacientesEgresadosDTO } from "../types/PacientesEgresados";
 import type { CargaLaboralDTO } from "../types/CargaLaboral";
 
-const BASE_URL = "https://gestionenfermeria-be-production.up.railway.app/api/Consultas";
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
+const BASE_URL = `${API_BASE}/api/Consultas`;
 
 export function useConsultas() {
     const [loading, setLoading] = useState(false);

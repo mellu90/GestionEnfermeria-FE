@@ -1,3 +1,4 @@
+import { Clock, Edit, Trash, AlertTriangle } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useTurnos } from "../../hooks/useTurno";
 import { useCampos } from "../../hooks/useCampo";
@@ -248,12 +249,12 @@ export function TurnoSection() {
                 </div>
             </div>
 
-            {error && <div className="error-banner">⚠️ {error}</div>}
+            {error && <div className="error-banner"><AlertTriangle size={16} /> {error}</div>}
             {loading ? (
                 <Spinner />
             ) : filtered.length === 0 ? (
                 <div className="empty-state">
-                    <div className="empty-state__icon">🕐</div>
+                    <div className="empty-state__icon"><Clock size={18} /></div>
                     <p className="empty-state__text">No se encontraron turnos</p>
                 </div>
             ) : (
@@ -274,8 +275,8 @@ export function TurnoSection() {
                             subtitle={`${t.hora_Inicio} — ${t.hora_Final}`}
                             actions={
                                 <>
-                                    <IconButton variant="primary" label="Editar" onClick={() => openEdit(t)}>✏️</IconButton>
-                                    <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(t)}>🗑️</IconButton>
+                                    <IconButton variant="primary" label="Editar" onClick={() => openEdit(t)}><Edit size={16} /></IconButton>
+                                    <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(t)}><Trash size={16} /></IconButton>
                                 </>
                             }
                         >

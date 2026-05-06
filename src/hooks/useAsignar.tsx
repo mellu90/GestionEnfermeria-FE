@@ -1,7 +1,9 @@
 import { useEffect, useState, useCallback } from "react";
 import type { AsignarDTO } from "../types/Asignar";
 
-const BASE_URL = "https://gestionenfermeria-be-production.up.railway.app/api/Asignar";
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
+const BASE_URL = `${API_BASE}/api/Asignar`;
 
 export function useAsignar() {
     const [asignaciones, setAsignaciones] = useState<AsignarDTO[]>([]);

@@ -1,7 +1,9 @@
 import { useEffect, useState, useCallback } from "react";
 import type { SeguimientoDTO } from "../types/Seguimiento";
 
-const BASE_URL = "https://gestionenfermeria-be-production.up.railway.app/api/Seguimientos";
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
+const BASE_URL = `${API_BASE}/api/Seguimientos`;
 
 export function useSeguimientos() {
     const [seguimientos, setSeguimientos] = useState<SeguimientoDTO[]>([]);

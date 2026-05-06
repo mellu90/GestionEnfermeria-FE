@@ -1,3 +1,4 @@
+import { Building, Edit, Trash, AlertTriangle } from "lucide-react";
 import { useState } from "react";
 import { useCampos } from "../../hooks/useCampo";
 import { useTurnoCampos } from "../../hooks/useTurnoCampo";
@@ -95,12 +96,12 @@ export function CampoSection() {
                 </div>
             </div>
 
-            {error && <div className="error-banner">⚠️ {error}</div>}
+            {error && <div className="error-banner"><AlertTriangle size={16} /> {error}</div>}
             {loading ? (
                 <Spinner />
             ) : filtered.length === 0 ? (
                 <div className="empty-state">
-                    <div className="empty-state__icon">🏥</div>
+                    <div className="empty-state__icon"><Building size={48} /></div>
                     <p className="empty-state__text">No se encontraron campos</p>
                 </div>
             ) : (
@@ -112,8 +113,8 @@ export function CampoSection() {
                             subtitle={`Capacidad: ${c.cantidad}`}
                             actions={
                                 <>
-                                    <IconButton variant="primary" label="Editar" onClick={() => openEdit(c)}>✏️</IconButton>
-                                    <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(c)}>🗑️</IconButton>
+                                    <IconButton variant="primary" label="Editar" onClick={() => openEdit(c)}><Edit size={16} /></IconButton>
+                                    <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(c)}><Trash size={16} /></IconButton>
                                 </>
                             }
                         >

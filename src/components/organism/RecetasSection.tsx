@@ -1,3 +1,4 @@
+import { AlertTriangle } from "lucide-react";
 import { useState } from "react";
 import { useRecetaGet } from "../../hooks/useRecetaGet";
 import type { RecetaGetDTO } from "../../types/RecetaGetDTO";
@@ -30,7 +31,7 @@ export function RecetasSection() {
 
             {error && (
                 <div className="error-banner">
-                    ⚠️ {error}. Comprueba en el backend la ruta <code style={{ wordBreak: "break-all" }}>GET …/api/Recetas</code>.
+                    <AlertTriangle size={16} /> {error}. Comprueba en el backend la ruta <code style={{ wordBreak: "break-all" }}>GET …/api/Recetas</code>.
                 </div>
             )}
             {loading ? (

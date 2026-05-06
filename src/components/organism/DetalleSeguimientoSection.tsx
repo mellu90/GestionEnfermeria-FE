@@ -1,3 +1,4 @@
+import { Edit, Trash, AlertTriangle } from "lucide-react";
 import { useState } from "react";
 import { useDetalleSeguimientos } from "../../hooks/useDetalleSeguimiento";
 import type { Detalle_SeguimientoDTO } from "../../types/Detalle_Seguimiento";
@@ -80,7 +81,7 @@ export function DetalleSeguimientoSection() {
                     <Button id="btn-nuevo-detalle" onClick={openCreate}>+ Nuevo</Button>
                 </div>
             </div>
-            {error && <div className="error-banner">⚠️ {error}</div>}
+            {error && <div className="error-banner"><AlertTriangle size={16} /> {error}</div>}
             {loading ? <Spinner /> : filtered.length === 0 ? (
                 <div className="empty-state"><div className="empty-state__icon">🗒️</div><p className="empty-state__text">Sin detalles</p></div>
             ) : (
@@ -90,8 +91,8 @@ export function DetalleSeguimientoSection() {
                             title={`Seg: ${d.codigo_Seguimiento}`}
                             subtitle={d.observacion?.substring(0, 50) || "Sin observación"}
                             actions={<>
-                                <IconButton variant="primary" label="Editar" onClick={() => openEdit(d)}>✏️</IconButton>
-                                <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(d)}>🗑️</IconButton>
+                                <IconButton variant="primary" label="Editar" onClick={() => openEdit(d)}><Edit size={16} /></IconButton>
+                                <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(d)}><Trash size={16} /></IconButton>
                             </>}>
                             <div className="card__row"><span className="card__row-label">Enfermera</span><span className="card__row-value">{d.codigo_Enfermera}</span></div>
                             <div className="card__row"><span className="card__row-label">Receta</span><span className="card__row-value">{d.codigo_Receta}</span></div>

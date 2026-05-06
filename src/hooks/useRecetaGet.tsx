@@ -3,8 +3,10 @@ import type { RecetaGetDTO } from "../types/RecetaGetDTO";
 // Asegúrate de que normalizeRecetasResponse esté lista para la nueva estructura
 import { normalizeRecetasResponse } from "../utils/normalizeRecetaGet";
 
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
 // 1. Cambiamos la URL al nuevo endpoint que creamos en el Controller
-const BASE_URL = "https://gestionenfermeria-be-production.up.railway.app/api/Receta/Pendientes";
+const BASE_URL = `${API_BASE}/api/Receta/Pendientes`;
 
 export function useRecetaGet() {
     const [recetas, setRecetas] = useState<RecetaGetDTO[]>([]);

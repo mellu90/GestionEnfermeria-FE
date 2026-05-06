@@ -1,16 +1,17 @@
+import { BarChart2, User, Clock, LineChart, Building } from "lucide-react";
 import "./Sidebar.css";
 
 interface NavItem {
     id: string;
     label: string;
-    icon: string;
+    icon: React.ReactNode;
 }
 
 const NAV_ITEMS: NavItem[] = [
-    { id: "dashboard",            label: "Dashboard",            icon: "📊" },
-    { id: "enfermeras",           label: "Enfermeras",           icon: "👩‍⚕️" },
-    { id: "turnos",               label: "Turnos",               icon: "🕐" },
-    { id: "seguimiento",          label: "Seguimiento",          icon: "📈" }
+    { id: "dashboard",            label: "Dashboard",            icon: <BarChart2 size={18} /> },
+    { id: "enfermeras",           label: "Enfermeras",           icon: <User size={18} /> },
+    { id: "turnos",               label: "Turnos",               icon: <Clock size={18} /> },
+    { id: "seguimiento",          label: "Seguimiento",          icon: <LineChart size={18} /> }
 ];
 
 interface SidebarProps {
@@ -23,7 +24,7 @@ export function Sidebar({ active, onSelect }: SidebarProps) {
         <aside className="sidebar" role="navigation" aria-label="Menú principal">
             {/* Logo */}
             <div className="sidebar__logo">
-                <div className="sidebar__logo-icon">🏨</div>
+                <div className="sidebar__logo-icon"><Building size={24} /></div>
                 <div className="sidebar__logo-text">
                     <span className="sidebar__logo-title">Hospital Central</span>
                     <span className="sidebar__logo-subtitle">Gestión Enfermería</span>

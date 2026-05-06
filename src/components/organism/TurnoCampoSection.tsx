@@ -1,3 +1,4 @@
+import { Edit, Trash, AlertTriangle, Link } from "lucide-react";
 import { useState } from "react";
 import { useTurnoCampos } from "../../hooks/useTurnoCampo";
 import type { Turno_CampoDTO } from "../../types/Turno_Campo";
@@ -61,17 +62,17 @@ export function TurnoCampoSection() {
                     <Button id="btn-nuevo-turnocampo" onClick={openCreate}>+ Nuevo</Button>
                 </div>
             </div>
-            {error && <div className="error-banner">⚠️ {error}</div>}
+            {error && <div className="error-banner"><AlertTriangle size={16} /> {error}</div>}
             {loading ? <Spinner /> : filtered.length === 0 ? (
-                <div className="empty-state"><div className="empty-state__icon">🔗</div><p className="empty-state__text">Sin relaciones</p></div>
+                <div className="empty-state"><div className="empty-state__icon"><Link size={48} /></div><p className="empty-state__text">Sin relaciones</p></div>
             ) : (
                 <div className="card-grid">
                     {filtered.map((tc, i) => (
                         <Card key={`${tc.codigo_Turno}-${tc.codigo_Campo}-${i}`}
                             title={`Turno: ${tc.codigo_Turno}`} subtitle={`Campo: ${tc.codigo_Campo}`}
                             actions={<>
-                                <IconButton variant="primary" label="Editar" onClick={() => openEdit(tc)}>✏️</IconButton>
-                                <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(tc)}>🗑️</IconButton>
+                                <IconButton variant="primary" label="Editar" onClick={() => openEdit(tc)}><Edit size={16} /></IconButton>
+                                <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(tc)}><Trash size={16} /></IconButton>
                             </>}>
                             <div className="card__row"><span className="card__row-label">Turno</span><span className="card__row-value">{tc.codigo_Turno}</span></div>
                             <div className="card__row"><span className="card__row-label">Campo</span><span className="card__row-value">{tc.codigo_Campo}</span></div>

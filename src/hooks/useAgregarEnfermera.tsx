@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { EnfermeraDTO } from "../types/Enfermera";
 
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
 export function useAgregarEnfermera() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -11,7 +13,7 @@ export function useAgregarEnfermera() {
 
         try {
             const res = await fetch(
-                "https://gestionenfermeria-be-production.up.railway.app/api/Enfermeras",
+                `${API_BASE}/api/Enfermeras`,
                 {
                     method: "POST",
                     headers: { "Content-Type": "application/json" },

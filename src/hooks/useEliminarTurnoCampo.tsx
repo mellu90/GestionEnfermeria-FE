@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
 /** DELETE `api/Turno_Campos/{codigoTurno}/{codigoCampo}` — mismo estilo que `useEliminarAsignar`. */
 export function useEliminarTurnoCampo() {
     const [loading, setLoading] = useState(false);
@@ -17,7 +19,7 @@ export function useEliminarTurnoCampo() {
         setLoading(true);
         setError(null);
         try {
-            const res = await fetch(`https://gestionenfermeria-be-production.up.railway.app/api/Turno_Campos/${turnoId}/${campoId}`, { method: "DELETE" });
+            const res = await fetch(`${API_BASE}/api/Turno_Campos/${turnoId}/${campoId}`, { method: "DELETE" });
             if (!res.ok) {
                 const text = await res.text();
                 throw new Error(text || `${res.status} - ${res.statusText}`);

@@ -1,3 +1,4 @@
+import { BarChart2, Edit, Trash, AlertTriangle, BookOpen, Plus } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useSeguimientos } from "../../hooks/useSeguimiento";
 import { useDetalleSeguimientos } from "../../hooks/useDetalleSeguimiento";
@@ -306,12 +307,12 @@ export function SeguimientoSection() {
                 </div>
             </div>
 
-            {error && <div className="error-banner">⚠️ {error}</div>}
+            {error && <div className="error-banner"><AlertTriangle size={16} /> {error}</div>}
 
             {loading ? <Spinner /> : activeTab === 'proceso' ? (
                 // TAB EN PROCESO
                 filteredProceso.length === 0 ? (
-                    <div className="empty-state"><div className="empty-state__icon">📊</div><p className="empty-state__text">Sin seguimientos activos</p></div>
+                    <div className="empty-state"><div className="empty-state__icon"><BarChart2 size={18} /></div><p className="empty-state__text">Sin seguimientos activos</p></div>
                 ) : (
                     <div className="card-grid">
                         {filteredProceso.map((s) => {
@@ -322,8 +323,8 @@ export function SeguimientoSection() {
                                 title={`Seguimiento Paciente`}
                                 subtitle={`Seguro: ${s.codigo_Seguro}`}
                                 actions={<>
-                                    <IconButton variant="primary" label="Editar" onClick={() => openEdit(s)}>✏️</IconButton>
-                                    <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(s)}>🗑️</IconButton>
+                                    <IconButton variant="primary" label="Editar" onClick={() => openEdit(s)}><Edit size={16} /></IconButton>
+                                    <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(s)}><Trash size={16} /></IconButton>
                                 </>}>
                                 <div className="card__row"><span className="card__row-label">Código seguimiento</span><span className="card__row-value">{s.codigo_Seguimiento}</span></div>
                                 <div className="card__row"><span className="card__row-label">Estado</span><span className="card__row-value">{s.estado_Seguimiento}</span></div>
@@ -334,8 +335,8 @@ export function SeguimientoSection() {
                                     <div style={{ display: 'flex', justifyContent: 'space-between', alignItems: 'center', marginBottom: '0.75rem' }}>
                                         <span className="card__row-label" style={{ margin: 0 }}>Detalles de Seguimiento:</span>
                                         <div style={{ display: 'flex', gap: '4px' }}>
-                                            <IconButton variant="primary" label="Ver Anotaciones" onClick={() => openNotas(s.codigo_Seguimiento)}>📖</IconButton>
-                                            <IconButton variant="primary" label="Añadir Detalle" onClick={() => openAddDetalle(s.codigo_Seguimiento)}>➕</IconButton>
+                                            <IconButton variant="primary" label="Ver Anotaciones" onClick={() => openNotas(s.codigo_Seguimiento)}><BookOpen size={16} /></IconButton>
+                                            <IconButton variant="primary" label="Añadir Detalle" onClick={() => openAddDetalle(s.codigo_Seguimiento)}><Plus size={16} /></IconButton>
                                         </div>
                                     </div>
                                     {misDetalles.length === 0 ? (
@@ -352,7 +353,7 @@ export function SeguimientoSection() {
                                                                 onClick={() => openEditDetalle(d)}
                                                                 style={{ background: 'transparent', border: 'none', color: 'var(--color-teal)', cursor: 'pointer', fontSize: '0.7rem' }}
                                                                 title="Editar detalle"
-                                                            >✏️</button>
+                                                            ><Edit size={16} /></button>
                                                             <button
                                                                 type="button"
                                                                 onClick={() => handleDeleteDetalle(d)}

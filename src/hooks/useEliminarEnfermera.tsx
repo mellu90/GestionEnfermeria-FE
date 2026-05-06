@@ -1,5 +1,7 @@
 import { useState } from "react";
 
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
 export function useEliminarEnfermera() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -10,7 +12,7 @@ export function useEliminarEnfermera() {
 
         try {
             const res = await fetch(
-                `https://gestionenfermeria-be-production.up.railway.app/api/Enfermeras/${codigo}`,
+                `${API_BASE}/api/Enfermeras/${codigo}`,
                 {
                     method: "DELETE",
                 }

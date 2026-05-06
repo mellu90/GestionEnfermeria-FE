@@ -1,3 +1,4 @@
+import { User, Edit, Trash, AlertTriangle, Plus } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useEnfermeras } from "../../hooks/useEnfermera";
 import { useTurnos } from "../../hooks/useTurno";
@@ -227,12 +228,12 @@ export function EnfermeraSection() {
                 </div>
             </div>
 
-            {error && <div className="error-banner">⚠️ {error}</div>}
+            {error && <div className="error-banner"><AlertTriangle size={16} /> {error}</div>}
             {loading ? (
                 <Spinner />
             ) : filtered.length === 0 ? (
                 <div className="empty-state">
-                    <div className="empty-state__icon">👩‍⚕️</div>
+                    <div className="empty-state__icon"><User size={18} /></div>
                     <p className="empty-state__text">No se encontraron enfermeras</p>
                 </div>
             ) : (
@@ -246,9 +247,9 @@ export function EnfermeraSection() {
                             subtitle={"Enfermera"}
                             actions={
                                 <>
-                                    <IconButton variant="primary" label="Asignar Turno" onClick={() => openAsignar(enf)}>➕</IconButton>
-                                    <IconButton variant="primary" label="Editar" onClick={() => openEdit(enf)}>✏️</IconButton>
-                                    <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(enf)}>🗑️</IconButton>
+                                    <IconButton variant="primary" label="Asignar Turno" onClick={() => openAsignar(enf)}><Plus size={16} /></IconButton>
+                                    <IconButton variant="primary" label="Editar" onClick={() => openEdit(enf)}><Edit size={16} /></IconButton>
+                                    <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(enf)}><Trash size={16} /></IconButton>
                                 </>
                             }
                         >

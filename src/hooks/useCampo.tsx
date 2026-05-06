@@ -1,7 +1,9 @@
 import { useEffect, useState, useCallback } from "react";
 import type { CampoDTO } from "../types/Campo";
 
-const BASE_URL = "https://gestionenfermeria-be-production.up.railway.app/api/Campos";
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
+const BASE_URL = `${API_BASE}/api/Campos`;
 
 export function useCampos() {
     const [campos, setCampos] = useState<CampoDTO[]>([]);

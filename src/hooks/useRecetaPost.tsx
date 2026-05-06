@@ -1,7 +1,9 @@
 import { useState } from "react";
 import type { RecetaPostDTO } from "../types/RecetaPostDTO";
 
-const BASE_URL = "https://gestionenfermeria-be-production.up.railway.app/api/Receta/Asignar";
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
+const BASE_URL = `${API_BASE}/api/Receta/Asignar`;
 
 export function useRecetaPost() {
     const [loading, setLoading] = useState(false);

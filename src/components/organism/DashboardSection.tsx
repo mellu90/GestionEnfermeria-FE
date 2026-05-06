@@ -2,7 +2,7 @@ import { useEffect, useState } from "react";
 import { useConsultas } from "../../hooks/useConsultas";
 import { Spinner } from "../atoms/Spinner";
 import { BarChart, Bar, XAxis, YAxis, Tooltip, ResponsiveContainer, Cell, CartesianGrid } from "recharts";
-import { Users, Activity, UserCheck, AlertTriangle } from "lucide-react";
+import { Users, Activity, UserCheck, AlertTriangle, User, Clock, Pill } from "lucide-react";
 import "./Section.css";
 
 export function DashboardSection() {
@@ -186,7 +186,7 @@ export function DashboardSection() {
                     {/* Medicación Pendiente (Control Medicación Activo) */}
                     <div style={{ background: "white", padding: "1.5rem", borderRadius: "16px", boxShadow: "0 4px 12px rgba(0,0,0,0.05)", flex: 1 }}>
                         <h3 style={{ margin: "0 0 1rem 0", color: "var(--color-dark-teal)", fontSize: "1.1rem", display: "flex", alignItems: "center", gap: "8px", borderBottom: "2px solid rgba(0,0,0,0.05)", paddingBottom: "10px" }}>
-                            ⏱️ Seguimientos Activos
+                            <Clock size={20} /> Seguimientos Activos
                         </h3>
                         {data.medicinasPendientes.length > 0 ? (
                             <ul style={{ listStyle: "none", padding: 0, margin: 0, display: "flex", flexDirection: "column", gap: "10px" }}>
@@ -201,10 +201,10 @@ export function DashboardSection() {
                                                 </span>
                                             </div>
                                             <div style={{ color: "#D68910", fontSize: "0.9rem", display: "flex", alignItems: "center", gap: "4px" }}>
-                                                💊 {m.medicamento}
+                                                <Pill size={16} /> {m.medicamento}
                                             </div>
                                             <div style={{ color: "gray", fontSize: "0.85rem", display: "flex", alignItems: "center", gap: "4px" }}>
-                                                👩‍⚕️ {m.enfermeraAsignada}
+                                                <User size={18} /> {m.enfermeraAsignada}
                                             </div>
                                             <div style={{ display: "flex", justifyContent: "space-between", fontSize: "0.75rem", color: "gray", marginTop: "4px", borderTop: "1px dashed rgba(0,0,0,0.05)", paddingTop: "6px" }}>
                                                 <span><strong>Inicio:</strong> {formatD(m.fechaInicio)}</span>

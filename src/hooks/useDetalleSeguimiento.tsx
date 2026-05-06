@@ -1,7 +1,9 @@
 import { useEffect, useState, useCallback } from "react";
 import type { Detalle_SeguimientoDTO } from "../types/Detalle_Seguimiento";
 
-const BASE_URL = "https://gestionenfermeria-be-production.up.railway.app/api/Detalles_Seguimientos";
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
+const BASE_URL = `${API_BASE}/api/Detalles_Seguimientos`;
 
 function listUrl(): string {
     return `${BASE_URL}?_=${Date.now()}`;

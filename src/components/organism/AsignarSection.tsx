@@ -1,3 +1,4 @@
+import { Edit, Trash, AlertTriangle, Clipboard } from "lucide-react";
 import { useState } from "react";
 import { useAsignar } from "../../hooks/useAsignar";
 import type { AsignarDTO } from "../../types/Asignar";
@@ -69,17 +70,17 @@ export function AsignarSection() {
                     <Button id="btn-nueva-asignacion" onClick={openCreate}>+ Nueva</Button>
                 </div>
             </div>
-            {error && <div className="error-banner">⚠️ {error}</div>}
+            {error && <div className="error-banner"><AlertTriangle size={16} /> {error}</div>}
             {loading ? <Spinner /> : filtered.length === 0 ? (
-                <div className="empty-state"><div className="empty-state__icon">📋</div><p className="empty-state__text">Sin asignaciones</p></div>
+                <div className="empty-state"><div className="empty-state__icon"><Clipboard size={48} /></div><p className="empty-state__text">Sin asignaciones</p></div>
             ) : (
                 <div className="card-grid">
                     {filtered.map((a, i) => (
                         <Card key={`${a.codigo_Enfermera}-${a.codigo_Turno}-${i}`}
                             title={`Enfermera: ${a.codigo_Enfermera}`} subtitle={`Turno: ${a.codigo_Turno}`}
                             actions={<>
-                                <IconButton variant="primary" label="Editar" onClick={() => openEdit(a)}>✏️</IconButton>
-                                <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(a)}>🗑️</IconButton>
+                                <IconButton variant="primary" label="Editar" onClick={() => openEdit(a)}><Edit size={16} /></IconButton>
+                                <IconButton variant="danger" label="Eliminar" onClick={() => handleDelete(a)}><Trash size={16} /></IconButton>
                             </>}>
                             <div className="card__row"><span className="card__row-label">Enfermera</span><span className="card__row-value">{a.codigo_Enfermera}</span></div>
                             <div className="card__row"><span className="card__row-label">Turno</span><span className="card__row-value">{a.codigo_Turno}</span></div>

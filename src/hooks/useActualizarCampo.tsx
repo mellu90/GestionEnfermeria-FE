@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { CampoDTO } from "../types/Campo";
 
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
 export function useActualizarCampo() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -9,7 +11,7 @@ export function useActualizarCampo() {
         setLoading(true);
         setError(null);
         try {
-            const res = await fetch(`https://gestionenfermeria-be-production.up.railway.app/api/Campos/${codigo}`, {
+            const res = await fetch(`${API_BASE}/api/Campos/${codigo}`, {
                 method: "PUT",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(item),

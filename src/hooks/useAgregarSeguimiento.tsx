@@ -1,6 +1,8 @@
 import { useState } from "react";
 import type { SeguimientoDTO } from "../types/Seguimiento";
 
+const API_BASE = import.meta.env.VITE_API_BASE ?? '';
+
 export function useAgregarSeguimiento() {
     const [loading, setLoading] = useState(false);
     const [error, setError] = useState<string | null>(null);
@@ -9,7 +11,7 @@ export function useAgregarSeguimiento() {
         setLoading(true);
         setError(null);
         try {
-            const res = await fetch("https://gestionenfermeria-be-production.up.railway.app/api/Seguimientos", {
+            const res = await fetch(`${API_BASE}/api/Seguimientos`, {
                 method: "POST",
                 headers: { "Content-Type": "application/json" },
                 body: JSON.stringify(item),
